@@ -25,6 +25,7 @@ public class AdminUpdatesController {
                                 @NotBlank @Size(max = 50000) String bodyEn,
                                 @NotBlank @Size(max = 50000) String bodySw,
                                 @Size(max = 180) String productSlug,
+                                @Size(max = 500) String videoPath,
                                 boolean published) {}
 
     private final UpdateRepository repository;
