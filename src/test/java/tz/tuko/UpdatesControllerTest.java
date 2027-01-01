@@ -17,7 +17,7 @@ class UpdatesControllerTest {
 
     @Test void listsUpdatesInRequestedLanguage() throws Exception {
         UpdateArticle article = article();
-        when(repository.findAllByOrderBySlugAsc()).thenReturn(java.util.List.of(article));
+        when(repository.findAllByPublishedTrueOrderBySlugAsc()).thenReturn(java.util.List.of(article));
         mvc.perform(get("/api/updates?lang=en")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Wakala update"));
     }

@@ -5,4 +5,6 @@ import java.util.List;
 
 public interface UpdateRepository extends JpaRepository<UpdateArticle, String> {
     List<UpdateArticle> findAllByOrderBySlugAsc();
+    List<UpdateArticle> findAllByPublishedTrueOrderBySlugAsc();
+    List<UpdateArticle> findAllByProductSlugAndPublishedTrueOrderBySlugAsc(String productSlug);
 }
