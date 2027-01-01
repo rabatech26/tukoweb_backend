@@ -24,7 +24,7 @@ Keep all credentials in Railway Variables. Never commit real `.env` values. Flyw
 
 ## Content administration
 
-The `/admin` page uses `ADMIN_API_KEY` for product and update changes. Updates have English and Swahili titles, summaries, and bodies; they can be published as drafts or linked to a product. Public pages only receive published updates. A product-linked update appears on the home and Updates pages and in that product's detail page. The V4 migration assigns the existing Wakala Guard notes to Wakala Guard.
+The `/admin` page uses `ADMIN_API_KEY` for product and update changes. Updates have English and Swahili titles, summaries, and bodies; they can include an uploaded MP4, WebM, or Ogg video up to 100 MB, be published as drafts, or be linked to a product. Public pages only receive published updates. A product-linked update appears on the home and Updates pages and in that product's detail page. The V4 migration assigns the existing Wakala Guard notes to Wakala Guard.
 
 Admin update API routes are `GET` and `POST /api/admin/updates`, plus `PUT` and `DELETE /api/admin/updates/{slug}`. Requests use the `X-Admin-Key` header.
 

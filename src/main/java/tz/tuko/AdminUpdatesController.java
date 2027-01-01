@@ -17,7 +17,7 @@ import java.util.Locale;
 @RequestMapping("/api/admin/updates")
 public class AdminUpdatesController {
     public record UpdateView(String slug, String titleEn, String titleSw, String excerptEn, String excerptSw,
-                             String bodyEn, String bodySw, String productSlug, boolean published) {}
+                             String bodyEn, String bodySw, String productSlug, String videoPath, boolean published) {}
     public record UpdateRequest(@NotBlank @Size(max = 300) String titleEn,
                                 @NotBlank @Size(max = 300) String titleSw,
                                 @NotBlank @Size(max = 12000) String excerptEn,
@@ -53,7 +53,7 @@ public class AdminUpdatesController {
         if (repository.existsById(slug)) throw new ApiException(HttpStatus.CONFLICT, "update_exists", "An update with this title already exists.");
         UpdateArticle article = new UpdateArticle(slug, request.titleEn().trim(), request.titleSw().trim(),
                 request.excerptEn().trim(), request.excerptSw().trim(), request.bodyEn().trim(), request.bodySw().trim(),
-                productSlug(request.productSlug()), request.published());
+                productSlug(request.productSlug()), videoPath(request.videoPath()), request.published());
         return view(repository.save(article));
     }
 
@@ -64,7 +64,7 @@ public class AdminUpdatesController {
         UpdateArticle article = repository.findById(slug)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "not_found", "Update not found."));
         article.update(request.titleEn().trim(), request.titleSw().trim(), request.excerptEn().trim(), request.excerptSw().trim(),
-                request.bodyEn().trim(), request.bodySw().trim(), productSlug(request.productSlug()), request.published());
+                request.bodyEn().trim(), request.bodySw().trim(), productSlug(request.productSlug()), videoPath(request.videoPath()), request.published());
         return view(repository.save(article));
     }
 
@@ -78,7 +78,7 @@ public class AdminUpdatesController {
 
     private UpdateView view(UpdateArticle article) {
         return new UpdateView(article.getSlug(), article.getTitleEn(), article.getTitleSw(), article.getExcerptEn(),
-                article.getExcerptSw(), article.getBodyEn(), article.getBodySw(), article.getProductSlug(), article.isPublished());
+                article.getExcerptSw(), article.getBodyEn(), article.getBodySw(), article.getProductSlug(), article.getVideoPath(), article.isPublished());
     }
     private void requireAdmin(String suppliedKey) {
         if (adminApiKey.isBlank()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "admin_unavailable", "Update administration is not configured.");
@@ -89,6 +89,13 @@ public class AdminUpdatesController {
         if (input == null || input.isBlank()) return null;
         String value = input.trim();
         if (!products.existsById(value)) throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_product", "The selected product does not exist.");
+        return value;
+    }
+    private String videoPath(String input) {
+        if (input == null || input.isBlank()) return null;
+        String value = input.trim();
+        if (!value.matches("^/product-images/[A-Za-z0-9._-]+\\.(mp4|webm|ogv)$"))
+            throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_video", "Upload an MP4, WebM, or Ogg video first.");
         return value;
     }
     private String slug(String title) {

@@ -9,7 +9,7 @@ import java.util.List;
 @RequestMapping("/api/updates")
 public class UpdatesController {
     public record UpdateSummary(String slug, String title, String excerpt, String productSlug) {}
-    public record UpdateDetail(String slug, String title, String excerpt, String body, String productSlug) {}
+    public record UpdateDetail(String slug, String title, String excerpt, String body, String productSlug, String videoPath) {}
     private final UpdateRepository repository;
     public UpdatesController(UpdateRepository repository) { this.repository = repository; }
 
@@ -30,7 +30,7 @@ public class UpdatesController {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "not_found", "Update not found."));
         return new UpdateDetail(article.getSlug(), language.equals("sw") ? article.getTitleSw() : article.getTitleEn(),
                 language.equals("sw") ? article.getExcerptSw() : article.getExcerptEn(),
-                language.equals("sw") ? article.getBodySw() : article.getBodyEn(), article.getProductSlug());
+                language.equals("sw") ? article.getBodySw() : article.getBodyEn(), article.getProductSlug(), article.getVideoPath());
     }
 
     private String language(String lang) {
